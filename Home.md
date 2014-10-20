@@ -60,8 +60,9 @@ _iidk_: IIDK object Id (no default)
 
 #### on(_message_, _callback_)
 Subscribes to message (parameters are **not** processed), and calls _callback_ function when _message_ is received.
+- _callback_'s **this** context refers to message that triggered the called the function.
+- Any field in the message can be ommited for wider coverage. For example `{}` will process all messages.
 
-Any field in the message can be ommited for wider coverage. For example `{}` will process all messages.
 #### sendEvent(_message_)
 Sends message as _Event_.
 #### sendReact(_message_)

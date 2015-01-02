@@ -26,7 +26,7 @@ iq.connect({ip: '192.168.123.45', iidk: '1'})
 * _iidk_ -- IIDK object ID in the system, which we connect.
 
 `iq.connect()` returns a promise, so you can handle connection asynchronously:
-```
+```javascript
 iq.connect({ip: '192.168.123.45', iidk: '1', host: 'SERVER'})
 .then(success, fail);
 ```
@@ -37,7 +37,7 @@ iq.connect({ip: '192.168.123.45', iidk: '1', host: 'SERVER'})
 All messages are parsed to JSON and processed as such.
 ### Message
 _message_ -- is JSON representation of an event:
-```
+```javascript
 {  
 type: 'OBJ_TYPE'  
 id: 'OBJ_ID'  
@@ -62,10 +62,24 @@ _iidk_: IIDK object Id (no default)
 Subscribes to message (parameters are **not** processed), and calls _callback_ function when _message_ is received.
 - _callback_'s **this** context refers to message that triggered the called the function.
 - Any field in the message can be ommited for wider coverage. For example `{}` will process all messages.
+```javascript
+iq.on({}, callback); //subscribed to ANY message received
+iq.on({type: 'MACRO'}, callback); //subscribed to ANY message from object type MACRO
+iq.on({type: 'MACRO', id: '1', action: 'RUN'}, callback); //subscribed to MACRO 1 RUN message
+```
 
 #### sendEvent(_message_)
 Sends message as _Event_.
+```javascript
+iq.sendEvent(msg);
+```
 #### sendReact(_message_)
 Sends message as _Reaction_ (*doesn't* work over IIDK).
+```javascript
+iq.sendReact(msg);
+```
 #### sendCoreReact(_message_)
 Converts message to event that generates reaction on server, and sends it.
+```javascript
+iq.sendCoreReact(msg);
+```

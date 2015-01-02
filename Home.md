@@ -27,7 +27,7 @@ iq.connect({ip: '192.168.123.45', iidk: '1'})
 
 `iq.connect()` returns a promise, so you can handle connection asynchronously:
 ```
-iq.connect({ip: '192.168.123.45', iidk: '1', host: 'DUKE-PC'})
+iq.connect({ip: '192.168.123.45', iidk: '1', host: 'SERVER'})
 .then(success, fail);
 ```
 * _success_ -- function that handles successful connection.

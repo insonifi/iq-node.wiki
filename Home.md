@@ -17,9 +17,8 @@ npm install --save insonifi/iq-node
 
 ## Example
 Connecting to server
-```
+```javascript
 var iq = require('iq-node');
-
 iq.connect({ip: '192.168.123.45', iidk: '1', host: 'SERVER'});
 ```
 * _ip_ -- ip address of server.

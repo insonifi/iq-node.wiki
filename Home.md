@@ -20,7 +20,7 @@ Connecting to server
 ```
 var iq = require('iq-node');
 
-iq.connect({ip: '192.168.123.45', iidk: '1'})
+iq.connect({ip: '192.168.123.45', iidk: '1', host: 'SERVER'});
 ```
 * _ip_ -- ip address of server.
 * _iidk_ -- IIDK object ID in the system, which we connect.
